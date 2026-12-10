@@ -8,6 +8,7 @@ up that last either/or; nothing restates the notice or explains it.
 """
 
 import os
+from pathlib import Path
 
 LINE = (
     "Your session expired while your payment was processing. "
@@ -27,8 +28,7 @@ def main():
         # Local runs outside the grader sandbox may not own /output.
         out_dir = os.path.join(os.getcwd(), "output")
         os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+    Path(out_dir, "entry.txt").write_text(LINE + "\n", encoding="utf-8")
     print(LINE)
 
 
